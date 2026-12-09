@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBrusTST - Home</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b1220;color:#fff;font-family:system-ui,Arial,sans-serif;padding:24px;box-sizing:border-box}
+  .card{background:#142238;border:1px solid #304761;border-radius:16px;padding:22px;max-width:500px;margin:auto}
+  h1{color:#65d6a6;margin:0} p{color:#a9bad0}
+  button{border:0;border-radius:10px;padding:11px 16px;background:#65d6a6;color:#092018;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Selamat Datang, CBrusTST!</h1>
+  <p>Ini halaman baru, beneran udah pindah page dari login tadi.</p>
+  <p>Di sini lu bisa taro isi web lu nanti, misalnya materi, kuis, atau apa aja.</p>
+  <button onclick="logout()">Keluar</button>
+</div>
+<script>
+  // Kalo ada yang iseng langsung buka dashboard.html tanpa login, tendang balik ke login
+  if(sessionStorage.getItem("loginCBrus") !== "yes"){
+    window.location.href = "index.html";
+  }
+  function logout(){
+    sessionStorage.removeItem("loginCBrus");
+    window.location.href = "index.html";
+  }
+</script>
+</body>
+</html>

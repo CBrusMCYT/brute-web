@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBrusTST - Login</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b1220;color:#fff;font-family:system-ui,Arial,sans-serif;display:grid;place-items:center}
+  .wrap{width:90%;max-width:340px;text-align:center}
+  h1{font-size:26px;margin:0 0 6px} h1 span{color:#65d6a6}
+  .sub{color:#a9bad0;font-size:14px;margin-bottom:22px}
+  .akses-box{background:#142238;border:1px solid #304761;border-radius:16px;overflow:hidden}
+  .btn-akses{width:100%;border:0;padding:16px;background:#65d6a6;color:#092018;font-weight:800;font-size:16px;cursor:pointer}
+  .form{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .form.open{max-height:400px}
+  .form-dalam{padding:18px;text-align:left}
+  .form-dalam label{font-size:13px;color:#a9bad0}
+  .form-dalam input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #49617a;background:#172b43;color:#fff;margin:6px 0 12px;font:inherit}
+  .btn-masuk{width:100%;border:0;border-radius:10px;padding:12px;background:#65d6a6;color:#092018;font-weight:800;cursor:pointer}
+  #pesan{min-height:20px;font-size:14px;margin-top:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>CBrus<span>TST</span></h1>
+  <div class="sub">Web test buatan sendiri</div>
+
+  <div class="akses-box">
+    <button class="btn-akses" onclick="toggleForm()">Akses</button>
+    <div id="form" class="form">
+      <div class="form-dalam">
+        <label>Nama</label>
+        <input id="nama" placeholder="nama">
+        <label>Password</label>
+        <input id="pass" type="password" placeholder="password">
+        <button class="btn-masuk" onclick="login()">Masuk</button>
+        <div id="pesan"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleForm(){
+  document.getElementById("form").classList.toggle("open");
+}
+function login(){
+  let nama = document.getElementById("nama").value;
+  let pass = document.getElementById("pass").value;
+  let pesan = document.getElementById("pesan");
+
+  if(nama === "CBrusTST" && pass === "Gjls015ok"){
+    pesan.style.color = "#65d6a6";
+    pesan.textContent = "Selamat Datang, CBrusTST! Pindah halaman...";
+    // Simpen status login biar dashboard tau lu udah login
+    sessionStorage.setItem("loginCBrus", "yes");
+    setTimeout(()=>{
+      window.location.href = "dashboard.html";
+    }, 800);
+  } else {
+    pesan.style.color = "#ffb0b0";
+    pesan.textContent = "Nama / password salah!";
+  }
+}
+</script>
+</body>
+</html>
